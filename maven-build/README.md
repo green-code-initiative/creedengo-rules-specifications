@@ -22,7 +22,8 @@ When index.json export is enabled, the generated file has the following structur
           "status": "READY"
         },
         "javascript": {
-          "status": "DEPRECATED"
+          "status": "DEPRECATED",
+          "invalidation": { "description": "...", "reference": "https://..." }
         }
       }
     }
@@ -33,6 +34,15 @@ When index.json export is enabled, the generated file has the following structur
     "statuses": ["DEPRECATED", "READY"]
   }
 }
+```
+
+## Invalidation info
+
+`invalidation` (`description` and `reference`, both optional) must only be used in the language metadata file of
+rules with `"status": "deprecated"` (the build fails otherwise). It is exported under `items[].languages.<lang>.invalidation`. SonarQube ignores this key.
+
+```json
+"invalidation": { "description": "Not significant.", "reference": "https://example.org/study" }
 ```
 
 ## Architecture

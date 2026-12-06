@@ -1,6 +1,7 @@
 package org.greencodeinitiative.mavenbuild.ruleexporter.infra;
 
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleDescriptionFile;
+import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleMetadata;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,6 +12,7 @@ import java.nio.file.Path;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class RuleFactoryTest {
 
@@ -177,5 +179,62 @@ class RuleFactoryTest {
         RuleDescriptionFile rule = result.get();
         assertThat(rule.getRuleKey().toString()).hasToString("GCI456");
         assertThat(rule.getLanguage()).isEqualTo("javascript");
+    }
+
+    @Test
+    @DisplayName("Should read invalidation from metadata file")
+    void shouldReadInvalidationFromMetadata(@TempDir Path tempDir) throws Exception {
+        // Given
+        RuleDescriptionFile rule = writeRule(tempDir, """
+                {"title": "t", "status": "deprecated", "defaultSeverity": "Minor",
+                 "invalidation": {"description": "not relevant", "reference": "https://example.org"}}
+                """);
+
+        // When
+        RuleMetadata metadata = ruleFactory.toRuleMetadata(rule, tempDir);
+
+        // Then
+        assertThat(metadata.getInvalidation()).isPresent();
+        assertThat(metadata.getInvalidation().get().getDescription()).contains("not relevant");
+        assertThat(metadata.getInvalidation().get().getReference()).contains("https://example.org");
+    }
+
+    @Test
+    @DisplayName("Should have no invalidation when absent from metadata file")
+    void shouldHaveNoInvalidationWhenAbsent(@TempDir Path tempDir) throws Exception {
+        // Given
+        RuleDescriptionFile rule = writeRule(tempDir, """
+                {"title": "t", "status": "ready", "defaultSeverity": "Minor"}
+                """);
+
+        // When
+        RuleMetadata metadata = ruleFactory.toRuleMetadata(rule, tempDir);
+
+        // Then
+        assertThat(metadata.getInvalidation()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Should refuse invalidation on a non-deprecated rule")
+    void shouldRefuseInvalidationOnNonDeprecatedRule(@TempDir Path tempDir) throws Exception {
+        // Given
+        RuleDescriptionFile rule = writeRule(tempDir, """
+                {"title": "t", "status": "ready", "defaultSeverity": "Minor",
+                 "invalidation": {"description": "not relevant"}}
+                """);
+
+        // When / Then
+        assertThatThrownBy(() -> ruleFactory.toRuleMetadata(rule, tempDir))
+                .isInstanceOf(ProcessException.class)
+                .hasMessageContaining("only allowed for deprecated rules")
+                .hasMessageContaining(GCI_123);
+    }
+
+    private static RuleDescriptionFile writeRule(Path targetDir, String json) throws Exception {
+        Path languageDir = Files.createDirectories(targetDir.resolve("java"));
+        Files.writeString(languageDir.resolve(GCI_123 + ".json"), json);
+        Path html = languageDir.resolve(GCI_123 + ".html");
+        Files.writeString(html, "<p>content</p>");
+        return new RuleDescriptionFile(html.toString(), GCI_123, "java");
     }
 }

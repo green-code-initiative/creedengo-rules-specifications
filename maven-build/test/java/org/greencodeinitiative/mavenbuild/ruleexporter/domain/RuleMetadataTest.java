@@ -37,4 +37,29 @@ public class RuleMetadataTest {
             "RuleMetadata{key='GCI10', language='java', title='title', terms='very bad issue', severity=INFO, status=READY}"
         );
     }
+
+    @Test
+    void invalidationIsEmptyByDefault() {
+        assertThat(ruleMetadata.getInvalidation()).isEmpty();
+    }
+
+    @Test
+    void builderWithInvalidation() {
+        RuleMetadata rule = new RuleMetadata.Builder()
+                .key(new RuleKey("GCI10"))
+                .invalidation(new RuleInvalidation("not relevant", "https://example.org"))
+                .build();
+
+        assertThat(rule.getInvalidation()).isPresent();
+        assertThat(rule.getInvalidation().get().getDescription()).contains("not relevant");
+        assertThat(rule.getInvalidation().get().getReference()).contains("https://example.org");
+    }
+
+    @Test
+    void invalidationFieldsAreOptional() {
+        RuleInvalidation invalidation = new RuleInvalidation(null, null);
+
+        assertThat(invalidation.getDescription()).isEmpty();
+        assertThat(invalidation.getReference()).isEmpty();
+    }
 }

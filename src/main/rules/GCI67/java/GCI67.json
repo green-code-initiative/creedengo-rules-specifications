@@ -1,3 +1,7 @@
 {
-  "status": "deprecated"
+  "status": "deprecated",
+  "invalidation": {
+    "description": "After checking the generated code by the JVM for both ++i and I++, it reveals that the JVM bytcode is exactly the same",
+    "reference": "https://github.com/green-code-initiative/creedengo-rules-specifications/issues/103"
+  }
 }

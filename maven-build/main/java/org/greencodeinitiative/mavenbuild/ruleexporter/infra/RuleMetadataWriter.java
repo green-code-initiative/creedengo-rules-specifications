@@ -1,6 +1,7 @@
 package org.greencodeinitiative.mavenbuild.ruleexporter.infra;
 
 import jakarta.json.*;
+import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleInvalidation;
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleKey;
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleMetadata;
 
@@ -73,9 +74,17 @@ public class RuleMetadataWriter {
     }
 
     private JsonObject buildLanguageEntry(RuleMetadata rule) {
-        return Json.createObjectBuilder()
-                .add("status", rule.getStatus().toString())
-                .build();
+        JsonObjectBuilder builder = Json.createObjectBuilder()
+                .add("status", rule.getStatus().toString());
+        rule.getInvalidation().ifPresent(inv -> builder.add("invalidation", buildInvalidation(inv)));
+        return builder.build();
+    }
+
+    private JsonObject buildInvalidation(RuleInvalidation invalidation) {
+        JsonObjectBuilder builder = Json.createObjectBuilder();
+        invalidation.getDescription().ifPresent(d -> builder.add("description", d));
+        invalidation.getReference().ifPresent(r -> builder.add("reference", r));
+        return builder.build();
     }
 
     private JsonObject buildMeta(Collection<RuleMetadata> rules) {

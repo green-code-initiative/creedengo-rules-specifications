@@ -4,6 +4,7 @@ import jakarta.json.Json;
 import jakarta.json.JsonObject;
 import jakarta.json.JsonReader;
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleDescriptionFile;
+import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleInvalidation;
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleMetadata;
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleSeverity;
 import org.greencodeinitiative.mavenbuild.ruleexporter.domain.RuleStatus;
@@ -46,6 +47,16 @@ public class RuleFactory {
             RuleSeverity severity = RuleSeverity.valueOf(jsonObject.getString("defaultSeverity").toUpperCase());
             RuleStatus status = RuleStatus.valueOf(jsonObject.getString("status").toUpperCase());
 
+            JsonObject invalidationJson = jsonObject.getJsonObject("invalidation");
+            RuleInvalidation invalidation = invalidationJson == null ? null : new RuleInvalidation(
+                    invalidationJson.getString("description", null),
+                    invalidationJson.getString("reference", null)
+            );
+            if (invalidation != null && status != RuleStatus.DEPRECATED) {
+                throw new ProcessException("Invalidation is only allowed for deprecated rules: " + ruleFile.getRuleKey()
+                        + " (" + ruleFile.getLanguage() + ")");
+            }
+
             return new RuleMetadata.Builder()
                     .key(ruleFile.getRuleKey())
                     .language(ruleFile.getLanguage())
@@ -53,6 +64,7 @@ public class RuleFactory {
                     .terms(extractTermsFromHtmlFile(ruleFile.getPath()))
                     .severity(severity)
                     .status(status)
+                    .invalidation(invalidation)
                     .build();
         } catch (IOException cause) {
             throw new ProcessException("Cannot read metadata file", cause);

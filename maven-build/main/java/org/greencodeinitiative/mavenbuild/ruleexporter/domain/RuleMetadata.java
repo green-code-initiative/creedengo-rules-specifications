@@ -1,5 +1,7 @@
 package org.greencodeinitiative.mavenbuild.ruleexporter.domain;
 
+import java.util.Optional;
+
 public class RuleMetadata {
 
     private final RuleKey key;
@@ -8,14 +10,17 @@ public class RuleMetadata {
     private final String terms;
     private final RuleSeverity severity;
     private final RuleStatus status;
+    private final RuleInvalidation invalidation;
 
-    private RuleMetadata(RuleKey key, String language, String title, String terms, RuleSeverity severity, RuleStatus status) {
+    private RuleMetadata(RuleKey key, String language, String title, String terms, RuleSeverity severity, RuleStatus status,
+                         RuleInvalidation invalidation) {
         this.key = key;
         this.language = language;
         this.title = title;
         this.terms = terms;
         this.severity = severity;
         this.status = status;
+        this.invalidation = invalidation;
     }
 
     public RuleKey getKey() {
@@ -40,6 +45,10 @@ public class RuleMetadata {
 
     public RuleStatus getStatus() {
         return this.status;
+    }
+
+    public Optional<RuleInvalidation> getInvalidation() {
+        return Optional.ofNullable(this.invalidation);
     }
 
     @Override
@@ -74,6 +83,7 @@ public class RuleMetadata {
         private String terms;
         private RuleSeverity severity;
         private RuleStatus status;
+        private RuleInvalidation invalidation;
 
         public Builder key(RuleKey key) {
             this.key = key;
@@ -105,8 +115,13 @@ public class RuleMetadata {
             return this;
         }
 
+        public Builder invalidation(RuleInvalidation invalidation) {
+            this.invalidation = invalidation;
+            return this;
+        }
+
         public RuleMetadata build() {
-            return new RuleMetadata(key, language, title, terms, severity, status);
+            return new RuleMetadata(key, language, title, terms, severity, status, invalidation);
         }
     }
 }

@@ -1,3 +1,7 @@
 {
-  "status": "deprecated"
+  "status": "deprecated",
+  "invalidation": {
+    "description": "This optimization is not valid for Python",
+    "reference": "https://github.com/green-code-initiative/creedengo-rules-specifications/pull/427"
+  }
 }

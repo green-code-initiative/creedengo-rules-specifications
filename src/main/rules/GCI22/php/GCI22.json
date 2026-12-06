@@ -1,3 +1,7 @@
 {
-  "status": "deprecated"
+  "status": "deprecated",
+  "invalidation": {
+    "description": "We have to measure this rule for PHP before accepting the implementation",
+    "reference": "https://github.com/green-code-initiative/creedengo-php/issues/23"
+  }
 }
