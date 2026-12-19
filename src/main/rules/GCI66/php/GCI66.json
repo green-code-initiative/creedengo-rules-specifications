@@ -1,0 +1,7 @@
+{
+  "status": "deprecated",
+  "invalidation": {
+    "description": "Finally, not applicable for PHP",
+    "reference": "https://github.com/green-code-initiative/creedengo-php/issues/58"
+  }
+}

@@ -9,19 +9,25 @@ Proper use of the src attribute is essential for web accessibility.
 Screen readers and other assistive technologies rely on valid image sources to provide meaningful information to users with disabilities.
 A missing src attribute can result in confusion and hinder accessibility.
 
-[source,typescriptjsx,data-diff-id="3",data-diff-type="noncompliant"]
+== Examples
+
+=== Noncompliant
+
+[source,typescriptjsx,data-diff-id="1",data-diff-type="noncompliant"]
 ----
 return (
   <>
-    <img src="" /> // Non-compliant
-    <img /> // Non-compliant
+    <img src="" /> // Noncompliant
+    <img /> // Noncompliant
   </>
 )
 ----
 
 The HTML specification requires the src attribute for the <img> element, and not including it may lead to non-compliance with standards.
 
-[source,typescriptjsx,data-diff-id="4",data-diff-type="compliant"]
+=== Compliant
+
+[source,typescriptjsx,data-diff-id="2",data-diff-type="compliant"]
 ----
 import myLogo from "./logo.svg"
 return (
@@ -32,7 +38,7 @@ return (
 )
 ----
 
-This rule is build for https://react.dev/[React] and JSX.
+This rule is built for https://react.dev/[React] and JSX.
 
 == Resources
 

@@ -11,16 +11,22 @@ Pagination ensures that only the relevant data is transferred, conserving bandwi
 
 This rule is built for the https://nestjs.com[NestJS framework] but can work with a controller `@Controller()` and a decorated method `@Get()`.
 
-[source,typescript,data-diff-id="4",data-diff-type="noncompliant"]
+== Examples
+
+=== Noncompliant
+
+[source,typescript,data-diff-id="1",data-diff-type="noncompliant"]
 ----
 @Controller()
 class Test {
   @Get()
-  public find(): Promise<string[]> {} // Non-compliant
+  public find(): Promise<string[]> {} // Noncompliant
 }
 ----
 
-[source,typescript,data-diff-id="10",data-diff-type="compliant"]
+=== Compliant
+
+[source,typescript,data-diff-id="2",data-diff-type="compliant"]
 ----
 interface Pagination {
   items: string[];
@@ -39,7 +45,7 @@ class Test {
 
 === Documentation
 
-- https://github.com/cnumr/best-practices/blob/main/chapters/BP_076_en.md[CNUMR best practices] - Avoid transferring large amounts of data for processing tasks
+- https://rweb.greenit.fr/en/fiches/RWEB_0017-avoid-transferring-large-amounts-of-data-for-processing-tasks[Best practices guidelines for web ecodesign (RWEB)] - Avoid transferring large amounts of data for processing tasks
 - https://github.com/ppetzold/nestjs-paginate[nestjs-paginate] - Pagination and filtering helper method using Nest.js framework
 
 === Articles & blog posts

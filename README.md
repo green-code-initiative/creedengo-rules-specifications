@@ -1,226 +1,110 @@
-![Logo](docs/resources/creedengo_logo.png)
-======================================
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" width="500" height="100" srcset="docs/resources/creedengo_light.svg">
+    <source media="(prefers-color-scheme: light)" width="500" height="100" srcset="docs/resources/creedengo_dark.svg">
+    <img alt="Creedengo logo" width="500" height="100" src="docs/resources/creedengo_light.svg">
+  </picture>
+  <p>
+    <strong>A Green Code Initiative project</strong>
+  </p>
+</div>
 
-_creedengo_ is a collective project aiming to reduce environmental footprint of software at the code level. The goal of
-the project is to provide a list of static code analyzers to highlight code structures that may have a negative
-ecological impact: energy and resources over-consumption, "fatware", shortening terminals' lifespan, etc.
+---
 
-_creedengo_ is based on evolving catalogs of [good practices](docs/rules), for various technologies. A SonarQube plugin
-then implements these catalogs as rules for scanning your projects.
-
-**Warning**: this is still a very early stage project. Any feedback or contribution will be highly appreciated. Please
-refer to the contribution section.
+<br/>
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](https://github.com/green-code-initiative/creedengo-common/blob/main/doc/CODE_OF_CONDUCT.md)
 
-🌿 SonarQube Plugins
--------------------
+**`creedengo-rules-specifications`** is the central repository containing the specifications for every static-analysis rule available in [Creedengo](https://github.com/orgs/green-code-initiative/repositories?q=creedengo) plugins.
 
-7 technologies are supported by creedengo right now:
+Browse the complete rule catalog in the [Creedengo rule repository](https://green-code-initiative.org/rules).
 
-- "standard" plugins :
-  - [Java plugin](https://github.com/green-code-initiative/creedengo-java)
-  - [JavaScript plugin](https://github.com/green-code-initiative/creedengo-javascript)
-  - [PHP plugin](https://github.com/green-code-initiative/creedengo-php)
-  - [Python plugin](https://github.com/green-code-initiative/creedengo-python)
-  - [C# plugin](https://github.com/green-code-initiative/creedengo-csharp)
-- mobile plugins :
-  - [Android plugin](https://github.com/green-code-initiative/creedengo-android)
-  - [iOS plugin](https://github.com/green-code-initiative/creedengo-ios)
+Creedengo is a collective project aiming to reduce the environmental footprint of software at the code level. It provides a list of static code analyzers to highlight code structures that may have a negative ecological impact (e.g., energy and resources over-consumption, "fatware", shortening terminals' lifespan).
 
-![Screenshot](docs/resources/screenshot.PNG)
+![Screenshot](docs/resources/screenshot.jpg)
 
-### eco-design SonarQube plugin
+## 📖 What's in this repository?
 
-![Ekko logo](docs/resources/5ekko.png)
+This project acts as the **Single Source of Truth** for the rules used by Creedengo's SonarQube plugins.
 
-There are two kinds of plugins :
+Instead of duplicating rule text across multiple plugins, the specifications are centralized here. It contains:
 
-- One for web / backoffice (PHP, Python, Java, JavaScript), using smells described in the 2nd edition of the repository
-  published in september 2015.
-  You can find all the
-  rules [here (in french)](https://docs.google.com/spreadsheets/d/1nujR4EnajnR0NSXjvBW3GytOopDyTfvl3eTk2XGLh5Y/edit#gid=1386834576).
-  The current repository is for web / backOffice
-- One for mobile (Android), using [a set of smells](https://olegoaer.perso.univ-pau.fr/android-energy-smells/) theorised
-  by Olivier Le Goaër for Android.
-  You can find this plugin in the repository [here](https://github.com/green-code-initiative/creedengo-mobile)
+- The metadata for each rule (JSON format)
+- The description of each rule (AsciiDoc format)
 
-### How a SonarQube plugin works
+During the build process, these definitions are processed and exported into formatted HTML and consolidated JSON files used by the various Creedengo analyzers.
 
-Code is parsed to be transformed as AST. AST will allow you to access one or more nodes of your code.
-For example, you’ll be able to access of all your `for` loop, to explore content etc.
+## 🌿 SonarQube Plugins
 
-To better understand AST structure, you can use the [AST Explorer](https://astexplorer.net/).
+If you are looking to install or explore the actual SonarQube analyzers, please refer to their respective repositories:
 
-### creedengo rules specification repository
+- **Standard plugins:** [C#](https://github.com/green-code-initiative/creedengo-csharp-sonarqube) · [HTML](https://github.com/green-code-initiative/creedengo-html) · [Java](https://github.com/green-code-initiative/creedengo-java) · [JavaScript](https://github.com/green-code-initiative/creedengo-javascript) · [Kotlin](https://github.com/green-code-initiative/creedengo-kotlin) · [PHP](https://github.com/green-code-initiative/creedengo-php) · [Python](https://github.com/green-code-initiative/creedengo-python)
+- **Mobile plugins:** [Android Java](https://github.com/green-code-initiative/creedengo-android-java) · [Android Kotlin](https://github.com/green-code-initiative/creedengo-android-kotlin) · [Flutter](https://github.com/green-code-initiative/creedengo-flutter-mobile) · [iOS](https://github.com/green-code-initiative/creedengo-ios)
 
-This project contains the specifications of all creedengo rules, for all languages.
+These plugins can be obtained via the SonarQube Marketplace or from their GitHub Releases.
 
-#### Structure
+## 📂 Structure of a Rule
 
-Rules are organized by folder based on their ID in the [root rules folder](src/main/rules).
-Each of these folders contains a file with the metadata of the rule, and description by language.
-
-The metadata file uses the format supported by
-the [SonarSource Analyzers Commons](https://github.com/SonarSource/sonar-analyzer-commons/tree/master/commons) library.
-To find out what values can be put there, we advise you to use the
-official [SonarQube documentation](https://docs.sonarsource.com/sonarqube/latest/user-guide/rules/overview/), and to
-rely on already existing files.
-
-Here is an example:
+Rules are organized by folder based on their unique ID (e.g., `GCI104`) inside the [`src/main/rules`](src/main/rules) directory.
 
 ```text
-src/main/rules
-├── EC104
-│   ├── java
-│   │   ├── EC104.asciidoc
-│   │   ├── EC104.json
-│   ├── php
-│   │   ├── EC104.asciidoc
-│   ├── python
-│   │   ├── EC104.asciidoc
-│   └── EC104.json
+src/main/rules/
+├── GCI104/
+│   ├── java/
+│   │   ├── GCI104.asciidoc   # Java-specific rule description
+│   │   ├── GCI104.json       # Java-specific overrides (optional)
+│   ├── php/
+│   │   ├── GCI104.asciidoc   # PHP-specific rule description
+│   ├── python/
+│   │   ├── GCI104.asciidoc   # Python-specific rule description
+│   └── GCI104.json           # Common metadata for the rule
 ├── ...
 ```
 
-To specify metadata for a given language (for example deprecate a rule only for a single language), it is possible to
-create a json file in the language folder, and this will be merged with the common file during build. The keys in the
-specific file have priority and it is possible to add new ones but not to delete them from the global one.
+### Rule Metadata (`.json`)
 
-#### Description language
+The generic metadata file uses the format supported by the [SonarSource Analyzers Commons](https://github.com/SonarSource/sonar-analyzer-commons/tree/master/commons) library.
+To specify metadata for a specific language (for example, deprecating a rule only for Python), create a JSON file in the language folder. This specific file will be merged with the common file during the build, taking priority over the global keys.
 
-The description of the rules uses the ASCIIDOC format (
-with [Markdown compatibility](https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/#markdown-compatibility))
-in order to allow the inclusion of other pages (this feature is not available in standard with Markdown).
+### Rule Description (`.asciidoc`)
 
-See:
+The descriptions follow the AsciiDoc format (with [Markdown compatibility](https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/#markdown-compatibility)). This allows for including other pages, which is not available in standard Markdown.
 
-* [AsciiDoc Syntax Quick Reference](https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/)
-* [Compare AsciiDoc to Markdown](https://docs.asciidoctor.org/asciidoc/latest/asciidoc-vs-markdown/)
+- [AsciiDoc Syntax Quick Reference](https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/)
 
+## 🛠️ Building the Specifications
 
-🚀 Getting Started
-------------------
+This repository uses Maven to parse, validate, and build the rule resources.
+The internal `maven-build` module copies and merges JSON metadata and AsciiDoc descriptions, exporting an optional consolidated `index.json`.
 
-You can quickly have a look of creedengo plugins with docker. Plase have a look at "Getting started" section of each plugin :
+To process the rules locally:
 
-- [Java plugin](https://github.com/green-code-initiative/creedengo-java?tab=readme-ov-file#-getting-started)
-- [PHP plugin](https://github.com/green-code-initiative/creedengo-php?tab=readme-ov-file#-getting-started)
-- [Python plugin](https://github.com/green-code-initiative/creedengo-python?tab=readme-ov-file#-getting-started)
-- [C# plugin](https://github.com/green-code-initiative/creedengo-csharp?tab=readme-ov-file#-getting-started)
+```bash
+./mvnw clean process-resources
+```
 
-🛒 Distribution
-------------------
+The resulting files (HTML and aggregated JSON) will be located in the `target/` directory.
 
-The main way to get creedengo plugins is to download them from your SonarQube Marketplace (available in Administration section).
-But if you want, you can also download them from GitHub releases.
+## 🤝 Contribution
 
-We had split our plugins repository `creedengo` to one repository for each plugin on december 2023.
-Thus, plugin versions are available on 2 repositories depending on version you want :
+Whether you are a technical expert, CSR expert, or developer, we welcome your help!
 
-- Java plugin :
-  - from 0.x to 1.4.3 : [creedengo repository](https://github.com/green-code-initiative/creedengo-rules-specifications/releases)
-  - since 1.5.0 : [creedengo-java repository](https://github.com/green-code-initiative/creedengo-java/releases)
-- PHP plugin :
-  - from 0.x to 1.3.1 : [creedengo repository](https://github.com/green-code-initiative/creedengo-rules-specifications/releases)
-  - since 1.4.0 : [creedengo-php repository](https://github.com/green-code-initiative/creedengo-php/releases)
-- Python plugin :
-  - from 0.x to 1.3.1 : [creedengo repository](https://github.com/green-code-initiative/creedengo-rules-specifications/releases)
-  - since 1.4.0 : [creedengo-python repository](https://github.com/green-code-initiative/creedengo-python/releases)
-- Javascript plugin :
-  - from 0.x to 1.3.0 : [creedengo repository](https://github.com/green-code-initiative/creedengo-rules-specifications/releases)
-  - since 1.4.0 : [creedengo-javascript repository](https://github.com/green-code-initiative/creedengo-javascript/releases)
-- C# plugin :
-  - since 0.x : [creedengo repository](https://github.com/green-code-initiative/creedengo-csharp/releases)
-- Android plugin : [creedengo-android repository](https://github.com/green-code-initiative/creedengo-android/releases)
-- iOS plugin : [creedengo-ios repository](https://github.com/green-code-initiative/creedengo-ios/releases)
+- You have ideas for new green-code rules?
+- You've found a typo in a specification?
 
-🧩 Plugins version compatibility
-------------------
+Please refer to our [Starter pack](https://github.com/green-code-initiative/creedengo-common/blob/main/doc/starter-pack.md) and open an issue or Pull Request.
 
-| Plugins Version  | SonarQube version           |
-|------------------|-----------------------------|
-| 1.4.+            | SonarQube 9.4.+ LTS to 10.1 |
-| 1.3.+            | SonarQube 9.4.+ LTS to 10.0 |
-| 1.2.+            | SonarQube 9.4.+ LTS to 10.0 |
-| 1.1.+            | SonarQube 9.4.+ LTS to 9.9  |
-| 1.0.+            | SonarQube 9.4.+ LTS to 9.9  |
-| 0.2.+            | SonarQube 9.4.+ LTS to 9.9  |
-| 0.1.+            | SonarQube 8.9.+ LTS to 9.3  |
+## 🏆 Platinum & Gold Sponsors
 
-☕ Plugin Java part compatibility
-------------------
+**Platinum** · Capgemini · Crédit Agricole
 
-| Plugins Version  | Java version |
-|------------------|--------------|
-| 1.4.+            | 11 / 17      |
-| 1.3.+            | 11 / 17      |
-| 1.2.+            | 11 / 17      |
-| 1.1.+            | 11 / 17      |
-| 1.0.+            | 11 / 17      |
-| 0.2.+            | 11 / 17      |
-| 0.1.+            | 11 / 17      |
+**Gold** · Aubay · Bouygues Telecom Business Solution · Davidson · inside|app · Sonar · Thales · TOSIT · UPPA
 
-🤝 Contribution
----------------
+[See all partners and sponsors](https://green-code-initiative.org/partenaires).
 
-You are a technical expert, a designer, a project manager, a CSR expert, an ecodesign expert...
+## 🤓 Main contributors & Emeriti
 
-You want to offer the help of your company, help us to organize, communicate on the project ?
+**Core Team** · [Alexandre Morgaut](https://www.linkedin.com/in/alexandre-morgaut) · [David De Carvalho](https://www.linkedin.com/in/david%E2%80%8E-de-carvalho-8b395284/) · [Geoffrey Lalloué](https://github.com/glalloue) · [Johanna Duigou](https://www.linkedin.com/in/johannaduigou/) · [Jules Delecour](https://www.linkedin.com/in/jules-delecour-498680118/) · [Maxime Malgorn](https://www.linkedin.com/in/maximemalgorn/) · [Mickaël PICARD](https://github.com/MP-Aubay) · [Olivier Le Goaër](https://olegoaer.perso.univ-pau.fr) · [Vianney De Bellabre](https://www.linkedin.com/in/vianney-de-bellabre/)
 
-You have ideas to submit to us ?
-
-We are listening to you to make the project progress collectively, and maybe with you !
-
-WE NEED YOU !
-
-Here the [Starter pack](https://github.com/green-code-initiative/creedengo-common/blob/main/doc/starter-pack.md)
-
-🤓 Main contributors
---------------------
-
-Any question ? We are here for you !
-first, create an issue, please.
-Then, if no answer, contact ...
-
-- [Jules Delecour](https://www.linkedin.com/in/jules-delecour-498680118/)
-- [Geoffrey Lalloué](https://github.com/glalloue)
-- [Julien Hertout](https://www.linkedin.com/in/julien-hertout-b1175449/)
-- [Justin Berque](https://www.linkedin.com/in/justin-berque-444412140)
-- [Olivier Le Goaër](https://olegoaer.perso.univ-pau.fr)
-- [Maxime DUBOIS](https://www.linkedin.com/in/maxime-dubois-%F0%9F%8C%B1-649a3a3/)
-- [David DE CARVALHO](https://www.linkedin.com/in/david%E2%80%8E-de-carvalho-8b395284/)
-- [Maxime MALGORN](https://www.linkedin.com/in/maximemalgorn/)
-- [Gilles GROUSSET](https://www.linkedin.com/in/gillesgrousset/)
-- [Vianney DE BELLABRE](https://www.linkedin.com/in/vianney-de-bellabre/)
-- [Jérôme CARDON](https://www.linkedin.com/in/jcardon79/)
-- [Johanna DUIGOU](https://www.linkedin.com/in/johannaduigou/)
-
-🧐 Core Team Emeriti
---------------------
-
-Here we honor some no-longer-active core team members who have made valuable contributions in the past.
-
-- Gaël Pellevoizin
-- [Nicolas Daviet](https://github.com/NicolasDaviet)
-- [Mathilde Grapin](https://github.com/fkotd)
-
-They have contributed to the success of creedengo :
-
-- [Davidson Consulting](https://www.davidson.fr/)
-- [Orange Business](https://www.orange-business.com/)
-- [Snapp'](https://www.snapp.fr/)
-- [Université de Pau et des Pays de l'Adour (UPPA)](https://www.univ-pau.fr/)
-- [Solocal](https://www.solocal.com/) / [PagesJaunes.fr](https://www.pagesjaunes.fr/)
-- [Capgemini](https://www.capgemini.fr/)
-- [Accenture](https://www.accenture.com/)
-
-They supported the project :
-
-- [Région Nouvelle-Aquitaine](https://www.nouvelle-aquitaine.fr/)
-
-Links
------
-
-- https://docs.sonarqube.org/latest/analysis/overview/
+**Core Team Emeriti** · Gaël Pellevoizin · [Gilles Grousset](https://www.linkedin.com/in/gillesgrousset/) · [Julien Hertout](https://www.linkedin.com/in/julien-hertout-b1175449/) · [Mathilde Grapin](https://github.com/fkotd) · [Maxime Dubois](https://www.linkedin.com/in/maxime-dubois-%F0%9F%8C%B1-649a3a3/) · [Nicolas Daviet](https://github.com/NicolasDaviet)
