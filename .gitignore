@@ -2,6 +2,7 @@
 .*
 !.gitignore
 !.gitattributes
+!.editorconfig
 !.github/
 !.mvn/
 
