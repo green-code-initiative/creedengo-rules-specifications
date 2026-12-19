@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [#366](https://github.com/green-code-initiative/creedengo-rules-specifications/pull/366) Use Spotless to format JSON/pom files
+
 ### Deleted
 
 ## [3.3.0] - 2026-11-13

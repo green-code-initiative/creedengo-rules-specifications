@@ -6,5 +6,8 @@
     "react-native",
     "eco-design"
   ],
-  "compatibleLanguages": ["JAVASCRIPT", "TYPESCRIPT"]
+  "compatibleLanguages": [
+    "JAVASCRIPT",
+    "TYPESCRIPT"
+  ]
 }
